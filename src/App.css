@@ -1,72 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
-
 @import "tailwindcss";
 @plugin "daisyui";
-
-@plugin "daisyui/theme" {
-  name: "light";
-  default: true;
-  --color-primary: #f76188;;
-  --color-secondary: #d72050;
-  --color-base-200: #f3f3f3;
-  --color-base-300: #e7e7e7;
-  --color-accent: #7C7C7C;
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, cupcake;
 }
 
-* {
-  font-family: "Nunito", sans-serif;
+/* Typograpy */
+.primary-btn {
+  @apply btn text-white border-none bg-gradient-to-r from-[#632EE3] to-[#9F62F2] transition-all duration-300;
 }
 
-h1,h2,h3,h4,h5,h6 {
-  opacity: 1;
+.gradient-text {
+  @apply bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent;
 }
-
-.menu-part a.active{
-  color: #f76188;
+#root{
+  width:100%;
 }
-
-.swiper-pagination{
-  position: static !important;
+html{
+  min-height: 100%;
 }
-
-.popular_slider_prev,
-.popular_slider_next {
-  position: absolute;
-  top: 50%;
-  z-index: 10;
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  width: 44px;
-  height: 44px;
-  svg{
-    width: 100%;
-    height: 100%;
-  }
+body{
+  background-color: #F5F5F5;
 }
-
-.popular_slider_next {
-  right: 0;
-}
-
-.toy-details {
-  .card-body {
-    *{
-      max-height: max-content;
-    }
-  }
-}
-
-/* Form CSS */
-
-/* Review Slider */
-.reviewSwiper .swiper-slide{
-  opacity: .3;
-  transform: translateX(-10%) !important;
-}
-.reviewSwiper .swiper-slide.swiper-slide-active{
-  opacity: 1;
-  @media only screen and (min-width: 768px){
-    flex: 0 0 60%;
-  }
+body,
+body *{
+  font-family: Inter, sans-serif;
 }
